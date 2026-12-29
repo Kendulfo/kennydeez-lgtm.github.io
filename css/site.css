@@ -346,7 +346,7 @@ a:focus-visible > .link-text,
      belongs at the bottom. Reserving it at the top instead left the last line of
      the intro sitting behind the pill. --dock-clear was declared for this and
      never wired up. */
-  padding: clamp(48px, 8vh, 88px) 0 var(--dock-clear);
+  padding: clamp(32px, 5svh, 88px) 0 var(--dock-clear);
   background: var(--dark);
   color: var(--on-dark);
 }
@@ -367,7 +367,12 @@ a:focus-visible > .link-text,
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-weight: 350;
-  font-size: clamp(56px, 10.4vw, 158px);
+  /* The svh term is what keeps the hero inside a short screen. The section is
+     min-height: 100svh and bottom-aligned, so once its content outgrows the
+     viewport the overflow pushes everything down into the fixed dock and no
+     amount of bottom padding helps. Three lines at 1.04 are the bulk of that
+     content, so the headline is the thing that has to know the screen is short. */
+  font-size: clamp(56px, min(10.4vw, 15.5svh), 158px);
   line-height: 1.04;
   letter-spacing: -0.02em;
 }
@@ -400,7 +405,10 @@ a:focus-visible > .link-text,
   margin: 0;
   font-size: 17px;
   font-weight: 300;
-  line-height: 1.95;
+  /* 1.95 on 17px is a 33px line box — loose enough that the lines stopped
+     reading as a paragraph, and it was the last thing keeping the hero taller
+     than a short screen. */
+  line-height: 1.7;
   color: var(--on-dark-soft);
 }
 
