@@ -349,8 +349,12 @@ a:focus-visible > .link-text,
 .hero__inner { position: relative; }
 
 .hero__hello {
-  margin: 0 0 8px;
-  font-size: 15px;
+  /* Every other size in the hero rides the viewport; this one was a flat 15px,
+     so against a 158px headline it read as a caption that had wandered in, and
+     the gap between them swung from 3.7:1 on a phone to 10:1 on a desktop. Same
+     ramp as the headline, so the pair holds its proportion at any width. */
+  margin: 0 0 clamp(10px, 1.1vw, 20px);
+  font-size: clamp(16px, 1.5vw, 26px);
   color: var(--on-dark-soft);
 }
 
