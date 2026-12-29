@@ -342,7 +342,11 @@ a:focus-visible > .link-text,
   min-height: 100svh;
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--nav-h) + 24px) 0 clamp(48px, 8vh, 88px);
+  /* The dock floats at the foot of the screen, not the head, so the room for it
+     belongs at the bottom. Reserving it at the top instead left the last line of
+     the intro sitting behind the pill. --dock-clear was declared for this and
+     never wired up. */
+  padding: clamp(48px, 8vh, 88px) 0 var(--dock-clear);
   background: var(--dark);
   color: var(--on-dark);
 }
@@ -353,8 +357,8 @@ a:focus-visible > .link-text,
      so against a 158px headline it read as a caption that had wandered in, and
      the gap between them swung from 3.7:1 on a phone to 10:1 on a desktop. Same
      ramp as the headline, so the pair holds its proportion at any width. */
-  margin: 0 0 clamp(10px, 1.1vw, 20px);
-  font-size: clamp(16px, 1.5vw, 26px);
+  margin: 0 0 clamp(12px, 1.3vw, 24px);
+  font-size: clamp(18px, 2.1vw, 34px);
   color: var(--on-dark-soft);
 }
 
