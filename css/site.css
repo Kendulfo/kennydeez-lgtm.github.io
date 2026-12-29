@@ -544,6 +544,11 @@ a:focus-visible > .link-text,
   padding: clamp(96px, 11vw, 160px) 0 clamp(120px, 14vw, 220px);
   background: var(--light);
   color: var(--on-light);
+  /* The row's full-bleed hover ground is 100vw wide, and 100vw counts the
+     scrollbar, so it hung half a scrollbar past each edge and gave the whole
+     page an 8px sideways scroll. clip, not hidden: hidden would make this a
+     scroll container and the sticky card deck inside would stop pinning. */
+  overflow-x: clip;
 }
 .work .label { color: var(--on-light-faint); }
 .work__head { margin-bottom: clamp(56px, 7vw, 96px); }
